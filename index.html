@@ -3,51 +3,380 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>사랑한의원 | 홈페이지 준비 중</title>
-  <meta name="description" content="사랑한의원 홈페이지를 준비하고 있습니다.">
+  <title>사랑한의원 | 시흥 장곡동 한방주치의 · 365일 야간진료</title>
+  <meta name="description" content="2002년부터 시흥시 장곡동에서 진료해 온 사랑한의원입니다. 평일 야간진료, 주말·공휴일 진료, 점심시간 진료. 추나치료, 약침치료, 사상체질 한약, 자동차보험 입원실 운영.">
+  <meta property="og:title" content="사랑한의원 | 시흥 장곡동 한방주치의">
+  <meta property="og:description" content="2002년부터 장곡동에서. 365일 진료, 평일 야간진료, 일요일 진료.">
+  <meta property="og:image" content="https://saranghani.com/images/exterior-1.jpg">
+  <meta property="og:url" content="https://saranghani.com/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#2f3d6b">
+  <link rel="icon" type="image/png" href="images/logo-icon.png">
+  <link rel="apple-touch-icon" href="images/logo-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
+    :root {
+      --navy: #2f3d6b;
+      --navy-dark: #1f2a4d;
+      --yellow: #f5b21b;
+      --wood: #b07a4f;
+      --beige: #f7f3ee;
+      --beige-2: #efe8df;
+      --text: #2b2b2b;
+      --muted: #6b6b6b;
+      --line: #e5ded4;
+      --radius: 16px;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      background: linear-gradient(160deg, #fdf8f3 0%, #f3ede4 100%);
-      color: #3a3a3a;
-      padding: 24px;
+      font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      word-break: keep-all;
+      background: #fff;
     }
-    .card {
-      background: #ffffff;
-      max-width: 460px;
-      width: 100%;
-      padding: 56px 36px;
-      border-radius: 20px;
-      text-align: center;
-      box-shadow: 0 10px 40px rgba(120, 90, 60, 0.10);
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; }
+    .eyebrow { color: var(--wood); font-weight: 700; letter-spacing: 3px; font-size: 13px; margin-bottom: 10px; }
+    h2 { font-size: 34px; color: var(--navy-dark); line-height: 1.35; margin-bottom: 20px; }
+    .lead { color: var(--muted); font-size: 17px; }
+
+    /* ---------- 상단 메뉴 ---------- */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
     }
-    .mark {
-      width: 64px; height: 64px;
-      margin: 0 auto 24px;
-      border-radius: 50%;
-      background: #8b5e3c;
-      color: #fff;
-      font-size: 28px;
-      display: flex; align-items: center; justify-content: center;
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { display: flex; align-items: center; }
+    .logo img { height: 40px; width: auto; }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--yellow); color: var(--navy-dark);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
     }
-    h1 { font-size: 30px; color: #5a3d2b; margin-bottom: 6px; letter-spacing: 2px; }
-    .en { font-size: 13px; color: #a08670; letter-spacing: 3px; margin-bottom: 32px; }
-    .msg { font-size: 17px; line-height: 1.7; margin-bottom: 8px; }
-    .sub { font-size: 14px; color: #888; }
+    .menu { display: flex; gap: 30px; font-weight: 600; font-size: 15px; }
+    .menu a:hover { color: var(--wood); }
+    .nav-call {
+      background: var(--navy); color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 15px;
+    }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 26px; color: var(--navy); cursor: pointer; }
+
+    /* ---------- 첫 화면 ---------- */
+    .hero {
+      position: relative; min-height: min(88vh, 760px); display: flex; align-items: center;
+      padding: 120px 0 80px; color: #fff;
+      background: linear-gradient(90deg, rgba(25,32,58,0.85) 0%, rgba(25,32,58,0.62) 55%, rgba(25,32,58,0.3) 100%),
+                  url("images/lobby-2.jpg") center 60%/cover no-repeat;
+    }
+    .hero .tag {
+      display: inline-block; background: var(--yellow); color: var(--navy-dark);
+      font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: 14px; margin-bottom: 22px;
+    }
+    .hero h1 { font-size: 54px; line-height: 1.25; margin-bottom: 18px; letter-spacing: -1px; }
+    .hero p { font-size: 19px; opacity: 0.92; max-width: 560px; margin-bottom: 36px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 26px; border-radius: 12px; font-weight: 700; font-size: 16px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .btn-yellow { background: var(--yellow); color: var(--navy-dark); }
+    .btn-white { background: #fff; color: var(--navy-dark); }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,0.7); color: #fff; }
+
+    /* ---------- 진료 강점 띠 ---------- */
+    .strip { background: var(--navy); color: #fff; padding: 0; }
+    .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .strip-item { padding: 30px 20px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12); }
+    .strip-item:last-child { border-right: 0; }
+    .strip-item strong { display: block; font-size: 22px; color: var(--yellow); margin-bottom: 4px; }
+    .strip-item span { font-size: 15px; opacity: 0.85; }
+
+    /* ---------- 소개 · 원장 ---------- */
+    .about { background: var(--beige); }
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
+    .doctor-photo { border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(60,40,20,0.15); }
+    .about-text p { font-size: 17px; margin-bottom: 18px; }
+    .doctor-name { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .doctor-name small { color: var(--muted); display: block; font-size: 14px; }
+    .doctor-name strong { font-size: 24px; color: var(--navy-dark); }
+
+    /* ---------- 진료과목 ---------- */
+    .center { text-align: center; }
+    .center .lead { max-width: 600px; margin: 0 auto 48px; }
+    .care-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .care {
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px;
+      background: #fff; transition: border-color .2s, box-shadow .2s;
+    }
+    .care:hover { border-color: var(--wood); box-shadow: 0 10px 30px rgba(60,40,20,0.08); }
+    .care .num { color: var(--wood); font-weight: 800; font-size: 14px; }
+    .care h3 { font-size: 20px; color: var(--navy-dark); margin: 6px 0 6px; }
+    .care p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- 지정 · 운영 ---------- */
+    .certs { background: var(--beige-2); padding: 64px 0; }
+    .cert-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .cert {
+      background: #fff; border-radius: 999px; padding: 12px 22px;
+      font-weight: 700; color: var(--navy-dark); font-size: 15px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cert::before { content: "✓"; color: var(--wood); font-weight: 900; }
+
+    /* ---------- 병원 둘러보기 ---------- */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 14px; }
+    .gallery figure { position: relative; border-radius: 14px; overflow: hidden; }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .gallery figure:hover img { transform: scale(1.04); }
+    .gallery figcaption {
+      position: absolute; left: 14px; bottom: 12px; color: #fff; font-weight: 700; font-size: 14px;
+      background: rgba(25,32,58,0.6); padding: 4px 12px; border-radius: 999px;
+    }
+    .g-big { grid-column: span 2; grid-row: span 2; }
+    .g-wide { grid-column: span 2; }
+
+    /* ---------- 진료시간 · 오시는 길 ---------- */
+    .visit { background: var(--beige); }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .box { background: #fff; border-radius: var(--radius); padding: 36px; }
+    .box h3 { font-size: 22px; color: var(--navy-dark); margin-bottom: 20px; }
+    .hours { width: 100%; border-collapse: collapse; font-size: 17px; }
+    .hours th, .hours td { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: left; }
+    .hours td { text-align: right; font-weight: 700; color: var(--navy-dark); }
+    .notes { margin-top: 22px; display: grid; gap: 8px; }
+    .notes li { list-style: none; font-size: 15px; color: var(--muted); padding-left: 18px; position: relative; }
+    .notes li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
+    .info-row { display: flex; gap: 14px; margin-bottom: 14px; font-size: 16px; }
+    .info-row b { min-width: 52px; color: var(--wood); }
+    .building { margin: 20px 0 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    .building img { width: 100%; height: 200px; object-fit: cover; object-position: center 55%; }
+    .building figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); background: var(--beige); }
+    .map { border-radius: 12px; overflow: hidden; margin: 20px 0; border: 1px solid var(--line); }
+    .map iframe { width: 100%; height: 260px; border: 0; display: block; }
+    .map-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .map-btn {
+      text-align: center; padding: 12px 8px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--line); transition: background .2s;
+    }
+    .map-btn:hover { background: var(--beige); }
+    .map-btn.naver { color: #03a94d; }
+    .map-btn.kakao { color: #3c1e1e; }
+    .map-btn.google { color: #1a73e8; }
+
+    /* ---------- 하단 ---------- */
+    footer { background: var(--navy-dark); color: rgba(255,255,255,0.75); padding: 44px 0; font-size: 14px; }
+    footer strong { color: #fff; font-size: 17px; }
+    footer p { margin-top: 6px; }
+
+    /* 휴대폰 하단 고정 전화 버튼 */
+    .float-call {
+      display: none; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60;
+      background: var(--yellow); color: var(--navy-dark); text-align: center;
+      font-weight: 800; padding: 16px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    /* ---------- 반응형 (태블릿 · 휴대폰) ---------- */
+    @media (max-width: 900px) {
+      section { padding: 72px 0; }
+      h2 { font-size: 28px; }
+      .hero h1 { font-size: 38px; }
+      .hero p { font-size: 17px; }
+      .strip-grid { grid-template-columns: repeat(2, 1fr); }
+      .strip-item:nth-child(2) { border-right: 0; }
+      .strip-item:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,0.12); }
+      .about-grid, .visit-grid { grid-template-columns: 1fr; gap: 36px; }
+      .care-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+      .menu {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column;
+        background: #fff; padding: 16px 24px 24px; gap: 16px; border-bottom: 1px solid var(--line);
+      }
+      .menu.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-call { display: none; }
+      .float-call { display: block; }
+      footer { padding-bottom: 100px; }
+    }
+    @media (max-width: 560px) {
+      .care-grid { grid-template-columns: 1fr; }
+      .box { padding: 26px 22px; }
+      .hero h1 { font-size: 32px; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="mark">愛</div>
-    <h1>사랑한의원</h1>
-    <p class="en">SARANG KOREAN MEDICINE CLINIC</p>
-    <p class="msg">홈페이지를 새롭게 준비하고 있습니다.</p>
-    <p class="sub">곧 더 좋은 모습으로 찾아뵙겠습니다.</p>
+
+  <!-- 상단 메뉴 -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo"><img src="images/logo-horizontal.png" alt="사랑한의원 SARANG KOREAN MEDICINE CLINIC"></a>
+      <nav class="menu" id="menu">
+        <a href="#about">한의원 소개</a>
+        <a href="#care">진료과목</a>
+        <a href="#tour">둘러보기</a>
+        <a href="#visit">진료시간 · 오시는 길</a>
+      </nav>
+      <a href="tel:031-317-5477" class="nav-call">☎ 031-317-5477</a>
+      <button class="menu-toggle" aria-label="메뉴 열기" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <!-- 첫 화면 -->
+  <section class="hero" id="top">
+    <div class="container">
+      <span class="tag">365일 진료 · 평일 야간진료</span>
+      <h1>2002년부터 장곡동과 함께한<br>우리 동네 한방주치의</h1>
+      <p>근골격계 통증부터 사상체질 한약까지, 퇴근 후에도 주말에도 집 가까운 곳에서 충분한 치료를 받으실 수 있습니다.</p>
+      <div class="btns">
+        <a href="tel:031-317-5477" class="btn btn-yellow">☎ 전화 예약 031-317-5477</a>
+        <a href="#visit" class="btn btn-outline">진료시간 · 오시는 길</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 진료 강점 -->
+  <div class="strip">
+    <div class="container strip-grid">
+      <div class="strip-item"><strong>365일</strong><span>연중 진료</span></div>
+      <div class="strip-item"><strong>평일 20:30</strong><span>야간진료</span></div>
+      <div class="strip-item"><strong>일요일·공휴일</strong><span>9:00 ~ 15:00 진료</span></div>
+      <div class="strip-item"><strong>점심시간</strong><span>쉬지 않고 진료</span></div>
+    </div>
   </div>
+
+  <!-- 한의원 소개 · 원장 -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="doctor-photo">
+        <img src="images/doctor-profile.jpg" alt="사랑한의원 장진용 원장">
+      </div>
+      <div class="about-text">
+        <p class="eyebrow">ABOUT</p>
+        <h2>20년 넘게 한자리에서<br>장곡동의 건강을 지켜 왔습니다</h2>
+        <p>사랑한의원은 2002년부터 시흥시 장곡동에서 진료해 온 동네 한의원입니다.</p>
+        <p>근골격계 통증 치료부터 사상체질을 고려한 한약 처방, 추나치료, 약침치료를 통해 근본적인 한방치료를 시행합니다.</p>
+        <p>특히 야간진료와 일요일 진료로, 바쁜 직장인분들도 집 가까운 곳에서 충분한 치료를 받으실 수 있도록 운영하고 있습니다.</p>
+        <div class="doctor-name">
+          <small>대표원장</small>
+          <strong>장진용</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 진료과목 -->
+  <section id="care">
+    <div class="container center">
+      <p class="eyebrow">TREATMENT</p>
+      <h2>진료과목</h2>
+      <p class="lead">한 분 한 분의 체질과 생활을 살펴 꼭 필요한 치료를 해 드립니다.</p>
+    </div>
+    <div class="container care-grid">
+      <div class="care"><span class="num">01</span><h3>관절통</h3><p>무릎·어깨·손목 등 급·만성 관절 통증</p></div>
+      <div class="care"><span class="num">02</span><h3>허리디스크</h3><p>허리·목 디스크, 척추 통증 한방치료</p></div>
+      <div class="care"><span class="num">03</span><h3>추나치료</h3><p>틀어진 척추와 관절의 균형을 바로잡는 치료</p></div>
+      <div class="care"><span class="num">04</span><h3>약침치료</h3><p>통증 부위에 한약 성분을 직접 주입하는 치료</p></div>
+      <div class="care"><span class="num">05</span><h3>자동차보험 · 교통사고</h3><p>교통사고 후유증 치료, 입원실 운영</p></div>
+      <div class="care"><span class="num">06</span><h3>사상체질</h3><p>체질을 고려한 맞춤 한약 처방</p></div>
+      <div class="care"><span class="num">07</span><h3>갱년기</h3><p>갱년기 증상 완화를 위한 한방치료</p></div>
+      <div class="care"><span class="num">08</span><h3>생리통 치료</h3><p>생리통·생리불순 등 여성 질환</p></div>
+      <div class="care"><span class="num">09</span><h3>난임 치료</h3><p>임신 준비를 돕는 한방치료</p></div>
+    </div>
+  </section>
+
+  <!-- 지정 · 운영 -->
+  <div class="certs">
+    <div class="container cert-list">
+      <span class="cert">자동차보험 입원실 운영</span>
+      <span class="cert">산재보험 지정의료기관</span>
+      <span class="cert">시흥시 재택의료센터(한방)</span>
+      <span class="cert">사전연명의료의향서 등록의료기관</span>
+      <span class="cert">외국인환자 유치의료기관</span>
+    </div>
+  </div>
+
+  <!-- 병원 둘러보기 -->
+  <section id="tour">
+    <div class="container center">
+      <p class="eyebrow">CLINIC TOUR</p>
+      <h2>병원 둘러보기</h2>
+      <p class="lead">편안하고 깨끗한 공간에서 진료받으실 수 있도록 준비했습니다.</p>
+    </div>
+    <div class="container gallery">
+      <figure class="g-big"><img src="images/lobby-1.jpg" alt="사랑한의원 입구"><figcaption>입구</figcaption></figure>
+      <figure class="g-wide"><img src="images/lobby-2.jpg" alt="사랑한의원 대기실"><figcaption>대기실</figcaption></figure>
+      <figure><img src="images/room-treatment-1.jpg" alt="사랑한의원 치료실"><figcaption>치료실</figcaption></figure>
+      <figure><img src="images/room-treatment-2.jpg" alt="사랑한의원 입원실"><figcaption>입원실</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 진료시간 · 오시는 길 -->
+  <section class="visit" id="visit">
+    <div class="container center">
+      <p class="eyebrow">VISIT</p>
+      <h2>진료시간 · 오시는 길</h2>
+      <p class="lead">365일 진료합니다. 편하신 시간에 방문해 주세요.</p>
+    </div>
+    <div class="container visit-grid">
+      <div class="box">
+        <h3>진료시간</h3>
+        <table class="hours">
+          <tr><th>평일 (월~금)</th><td>09:00 ~ 20:30</td></tr>
+          <tr><th>토 · 일 · 공휴일</th><td>09:00 ~ 15:00</td></tr>
+          <tr><th>점심시간</th><td>진료합니다</td></tr>
+        </table>
+        <ul class="notes">
+          <li>365일 연중 진료합니다.</li>
+          <li>평일 저녁 8시 30분까지 야간진료합니다.</li>
+          <li>일요일·공휴일에도 진료합니다.</li>
+          <li>점심시간에도 쉬지 않고 진료합니다.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>오시는 길</h3>
+        <div class="info-row"><b>주소</b><span>경기도 시흥시 장현장곡로 2, 203호 (메디플라자)</span></div>
+        <div class="info-row"><b>전화</b><a href="tel:031-317-5477"><strong>031-317-5477</strong></a></div>
+        <figure class="building">
+          <img src="images/exterior-1.jpg" alt="사랑한의원 건물 외관 - 노란색 간판">
+          <figcaption>노란색 <b>사랑한의원</b> 간판 건물 2층 (메디플라자 203호)</figcaption>
+        </figure>
+        <div class="map">
+          <iframe src="https://maps.google.com/maps?q=%EC%82%AC%EB%9E%91%ED%95%9C%EC%9D%98%EC%9B%90%20%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EC%9E%A5%ED%98%84%EC%9E%A5%EA%B3%A1%EB%A1%9C%202&z=16&output=embed" loading="lazy" title="사랑한의원 지도"></iframe>
+        </div>
+        <div class="map-btns">
+          <a class="map-btn naver" href="https://map.naver.com/p/entry/place/11599794" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="map-btn kakao" href="https://place.map.kakao.com/9832763" target="_blank" rel="noopener">카카오맵</a>
+          <a class="map-btn google" href="https://www.google.co.kr/maps/place/%EC%82%AC%EB%9E%91%ED%95%9C%EC%9D%98%EC%9B%90/data=!3m1!4b1!4m4!3m3!1s0x357b654da27c6745:0x158574d8cb5b34d6!16s%2Fg%2F1vtzf3_j" target="_blank" rel="noopener">구글 지도</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 -->
+  <footer>
+    <div class="container">
+      <img src="images/logo-icon.png" alt="" style="height:44px;border-radius:8px;margin-bottom:12px">
+      <strong style="display:block">사랑한의원</strong>
+      <p>대표원장 장진용 · 경기도 시흥시 장현장곡로 2, 203호 (메디플라자) · Tel. 031-317-5477</p>
+      <p>© 사랑한의원. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a href="tel:031-317-5477" class="float-call">☎ 전화 예약 031-317-5477</a>
+
+  <script>
+    // 휴대폰에서 메뉴를 누르면 메뉴 창 닫기
+    document.querySelectorAll('#menu a').forEach(function (a) {
+      a.addEventListener('click', function () { document.getElementById('menu').classList.remove('open'); });
+    });
+  </script>
 </body>
 </html>
